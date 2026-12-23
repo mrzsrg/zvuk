@@ -23,6 +23,8 @@ const OUT = join(ROOT, 'tests', '.output')
 const SHOTS = join(OUT, 'shots')
 const PORT = 4173
 const BASE = process.env.E2E_URL ?? `http://127.0.0.1:${PORT}/`
+// Базовый путь приложения: '/' для корня или '/zvuk/' для GitHub Pages и других подпапок (см. APP_BASE).
+const BASE_PATH = new URL(BASE).pathname.replace(/\/?$/, '/')
 const HEADED = process.env.E2E_HEADED === '1'
 const KEEP = process.env.E2E_KEEP === '1'
 const SAMPLE = join(ROOT, 'tests', 'fixtures', 'sample.mp4')
@@ -272,15 +274,16 @@ try {
   check(swState.controller, 'страница управляется service worker')
   check(!!swState.manifestHref && /manifest\.webmanifest$/.test(swState.manifestHref), 'манифест подключён')
   for (const asset of [
-    '/index.html',
-    '/manifest.webmanifest',
-    '/ffmpeg/ffmpeg-core.js',
-    '/ffmpeg/ffmpeg-core.wasm',
-    '/icons/apple-touch-icon.png',
-    '/icons/icon-192.png',
-    '/icons/icon-512.png',
+    'index.html',
+    'manifest.webmanifest',
+    'ffmpeg/ffmpeg-core.js',
+    'ffmpeg/ffmpeg-core.wasm',
+    'icons/apple-touch-icon.png',
+    'icons/icon-192.png',
+    'icons/icon-512.png',
   ]) {
-    check(swState.entries.includes(asset), ` precache содержит ${asset}`)
+    const path = BASE_PATH + asset
+    check(swState.entries.includes(path), ` precache содержит ${path}`)
   }
   check(swState.entries.some((entry) => /\/assets\/worker-.*\.js$/.test(entry)), 'precache содержит воркер FFmpeg')
   check(swState.entries.some((entry) => /\/assets\/index-.*\.js$/.test(entry)), 'precache содержит основной бандл')
@@ -294,15 +297,15 @@ try {
   check(Array.isArray(manifest.icons) && manifest.icons.length === 4, 'манифест: 4 иконки')
 
   // Все иконки и apple-touch-icon реально отдаются.
-  const iconStatuses = await page.evaluate(async () => {
-    const hrefs = ['/icons/apple-touch-icon.png', '/icons/icon-192.png', '/icons/icon-512.png', '/icons/favicon.svg']
+  const iconStatuses = await page.evaluate(async (basePath) => {
+    const hrefs = ['icons/apple-touch-icon.png', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/favicon.svg']
     const result = {}
     for (const href of hrefs) {
-      const res = await fetch(href)
+      const res = await fetch(basePath + href)
       result[href] = res.status
     }
     return result
-  })
+  }, BASE_PATH)
   check(Object.values(iconStatuses).every((status) => status === 200), 'иконки доступны (HTTP 200)', JSON.stringify(iconStatuses))
 
   // Тост о готовности к офлайну появляется после установки service worker и precache.
