@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="32%" r="82%">
+      <stop offset="0" stop-color="#1d3829"/>
+      <stop offset="0.52" stop-color="#0e1a14"/>
+      <stop offset="1" stop-color="#070b09"/>
+    </radialGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#dcff86"/>
+      <stop offset="1" stop-color="#8fe89f"/>
+    </linearGradient>
+    <filter id="soft" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="46"/>
+    </filter>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <circle cx="512" cy="520" r="255" fill="#a9f267" opacity="0.2" filter="url(#soft)"/>
+  <circle cx="512" cy="512" r="392" fill="none" stroke="#c8f46b" stroke-opacity="0.07" stroke-width="3"/>
+  <g>
+    <rect x="232" y="447" width="56" height="130" rx="28" fill="url(#bar)"/>
+    <rect x="316" y="367" width="56" height="290" rx="28" fill="url(#bar)"/>
+    <rect x="400" y="292" width="56" height="440" rx="28" fill="url(#bar)"/>
+    <rect x="484" y="362" width="56" height="300" rx="28" fill="url(#bar)"/>
+    <rect x="568" y="252" width="56" height="520" rx="28" fill="url(#bar)"/>
+    <rect x="652" y="332" width="56" height="360" rx="28" fill="url(#bar)"/>
+    <rect x="736" y="417" width="56" height="190" rx="28" fill="url(#bar)"/>
+  </g>
+</svg>
